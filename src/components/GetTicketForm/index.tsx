@@ -136,6 +136,7 @@ export default function GetTicketForm({
       const priceSell = getPriceAgentAndMultiple(item, formType, agentPrice);
       if (item.minQuantity > 1 && (quantities[item.code] ?? 0) < item.minQuantity) {
         toast.error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        setLoading(false);
         throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
       }
       return {
