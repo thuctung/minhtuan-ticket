@@ -25,6 +25,8 @@ export const KEY_MODIFY_DATA = {
   ["CANCEL"]: "CANCEL",
   ["ONHOLD"]: "ONHOLD",
   ["FAILED"]: "FAILED",
+  ["PROCESSING"]: "PROCESSING",
+  ["SENT"]: "SENT",
 };
 
 export const StatusData = {
@@ -33,6 +35,8 @@ export const StatusData = {
   [KEY_MODIFY_DATA.SUCCESS]: "Thành công",
   [KEY_MODIFY_DATA.CANCEL]: "Đã hủy",
   [KEY_MODIFY_DATA.ONHOLD]: "Đợi thanh toán",
+  [KEY_MODIFY_DATA.PROCESSING]: "Đang xử lý",
+  [KEY_MODIFY_DATA.SENT]: "Đã gửi",
 };
 
 export const statusClass: Record<string, string> = {

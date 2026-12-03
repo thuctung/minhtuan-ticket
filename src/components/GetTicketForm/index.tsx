@@ -135,9 +135,9 @@ export default function GetTicketForm({
     const products: ProductSubmitType[] = selectedLines.map((item) => {
       const priceSell = getPriceAgentAndMultiple(item, formType, agentPrice);
       if (item.minQuantity > 1 && (quantities[item.code] ?? 0) < item.minQuantity) {
-        toast.error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        toast.error(`Vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
         setLoading(false);
-        throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        throw new Error(`Vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
       }
       return {
         productCode: item.code,
@@ -153,6 +153,7 @@ export default function GetTicketForm({
         siteName: item?.site?.name || siteCode,
         personType: item.personType,
         time: `${item?.openTime || ""}-${item?.closeTime || ""}`,
+        showTime: item.showTime,
       };
     });
     const in_system = listSite.find((item) => item.code === siteCode)?.in_system || false;

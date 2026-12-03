@@ -18,7 +18,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    console.error("Error in get-products API:", error);
     if (isAxiosError(error)) {
       if (error.response) {
         return NextResponse.json(

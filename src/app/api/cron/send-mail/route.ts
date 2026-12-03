@@ -5,6 +5,7 @@ import { DB_TABLE_NAME } from "@/commons/constant";
 import { downloadTicketPDFServer } from "@/helpers/ticket-server";
 import { getTicketFOCAndCutomer } from "@/app-controler/checkout-client/contants";
 import { MailQueueType } from "@/types/send-mail";
+import { KEY_MODIFY_DATA } from "@/app-controler/affi/stats/contants";
 
 export async function GET(req: Request) {
   try {
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
     const { data, error } = await supabaseAdmin
       .from(DB_TABLE_NAME.EMAIL_QUEUE)
       .select("*")
-      .eq("status", "pending")
+      .eq("status", KEY_MODIFY_DATA.PENDING)
       .lt("retry_count", 3)
       .order("created_at", {
         ascending: true,
@@ -41,7 +42,7 @@ export async function GET(req: Request) {
         await supabaseAdmin
           .from(DB_TABLE_NAME.EMAIL_QUEUE)
           .update({
-            status: "processing",
+            status: KEY_MODIFY_DATA.PROCESSING,
             processing_at: new Date().toISOString(),
           })
           .eq("id", mail.id);
@@ -67,7 +68,7 @@ export async function GET(req: Request) {
         await supabaseAdmin
           .from(DB_TABLE_NAME.EMAIL_QUEUE)
           .update({
-            status: "sent",
+            status: KEY_MODIFY_DATA.SENT,
             sent_at: new Date().toISOString(),
             error_message: null,
           })
@@ -80,7 +81,7 @@ export async function GET(req: Request) {
         await supabaseAdmin
           .from(DB_TABLE_NAME.EMAIL_QUEUE)
           .update({
-            status: "pending",
+            status: KEY_MODIFY_DATA.PENDING,
             retry_count: (mail.retry_count || 0) + 1,
             error_message: error instanceof Error ? error.message : String(error),
           })
