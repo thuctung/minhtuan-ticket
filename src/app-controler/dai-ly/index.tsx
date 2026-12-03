@@ -3,9 +3,6 @@
 import { useState } from "react";
 import { z } from "zod";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { REGISTER_AFFILIATE } from "@/commons/apiURL";
 import Link from "next/link";
 import { ArrowLeftIcon } from "lucide-react";
@@ -123,8 +120,8 @@ export default function DaiLyController() {
       <section className="w-full max-w-[680px] rounded-2xl border border-neutral-200 bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]">
         <div className="flex flex-col items-center text-center my-4">
           <Image
-            src="/moonlogo.png"
-            alt="Moon Prince"
+            src="/logo1.png"
+            alt="Minh Tuấn Travel"
             width={48}
             height={48}
             className="object-contain mix-blend-multiply"

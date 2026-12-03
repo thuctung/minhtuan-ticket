@@ -111,6 +111,7 @@ export type TicketResultQRType = {
   secName: string;
   secNum: number;
   reservationNo: string;
+  showTime?: string;
 };
 
 export type PromotionType = {
@@ -202,6 +203,7 @@ export interface ProductBanaType {
   category?: string;
   min_quantity?: number;
   pinalPrice?: number;
+  minQuantity?: number;
 }
 
 export type ProductInCartType = {
@@ -223,6 +225,7 @@ export type ProductSubmitType = {
   personType: string;
   restaurantName?: string;
   time: string;
+  showTime?: string;
 };
 
 export type SubmitSelectTicket = {

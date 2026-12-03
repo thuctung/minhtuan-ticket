@@ -60,7 +60,7 @@ export default function ForgotPassword({
         <div className="relative px-6 pb-7 pt-10 sm:px-8 sm:pb-8">
           <div className="mb-7 text-center">
             <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl  text-white shadow-lg shadow-blue-500/30 ring-4 ring-white">
-              <Image alt="moonprince" src="/moonlogo.png" width={64} height={64} />
+              <Image alt="htmtravel" src="/logo1.png" width={64} height={64} />
             </div>
             <h2 id="forgot-title" className="text-2xl font-extrabold tracking-tight text-slate-900">
               Quên mật khẩu?

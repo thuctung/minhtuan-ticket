@@ -1,5 +1,5 @@
 {
-  "title": "与 Moon Prince 一起探索岘港之旅",
+  "title": "与 Minh Tuấn Travel 一起探索岘港之旅",
   "benefits": {
     "fast_ticket": "快速获取门票",
     "member": "注册会员，享受专属优惠",
@@ -20,9 +20,15 @@
   "add_to_cart": "加入购物车",
   "learn_more": "了解更多",
   "ticket_multiple": "门票数量必须是以下数量的倍数",
+  "minimumQuantity": "最小数量为",
   "search_placeholder": "输入关键词搜索...",
   "quantity": "数量",
   "view_details": "查看详情",
   "show_less": "收起",
-  "regular_ticket": "普通门票"
+  "regular_ticket": "普通门票",
+  "freeUnder1m": "身高低于1米的儿童免费",
+  "childTicket": "身高1米至不足1.4米的儿童按儿童票收费",
+  "adultTicket": "身高超过1.4米的儿童按成人票收费",
+  "childTicketPolicy": "身高1米至1.4米的儿童按儿童票收费。身高不足1米的儿童在成人陪同下可免费入场。",
+  "seniorTicketPolicy": "身高1米至1.4米的儿童按儿童票收费。70岁及以上老人免费，身高不足1米的儿童也可免费入场。"
 }

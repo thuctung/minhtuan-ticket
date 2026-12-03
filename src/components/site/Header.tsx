@@ -87,21 +87,25 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-[#FFFF] backdrop-blur-md">
         <div className=" flex  items-center justify-between px-4 py-3 md:px-6">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative transition-transform group-hover:scale-103 flex flex-col justify-center items-center">
-                <Image alt="" src="/moonlogo.png" width={52} height={44} />
-                <span className="hidden text-[#fba405] sm:inline">Hoàng Nguyệt</span>
+            <Link href="/" className="flex items-center gap-3 group hover:scale-105">
+              <div className="relative transition-transform ">
+                <Image
+                  src="/logo1.png"
+                  alt="Minh Tuan Travel"
+                  width={48}
+                  height={48}
+                  className="object-contain mix-blend-multiply"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  priority
+                />
+              </div>
+              <div className="leading-tight">
+                <div className="font-bold text-lg  text-red-500">Minh Tuấn</div>
+                <div className="hidden text-[10px] font-bold text-[#2b8624] uppercase tracking-widest sm:block">
+                  Travel
+                </div>
               </div>
             </Link>
-            <div className="ml-5">
-              <Image
-                className="animate-[rotateY_3s_linear_infinite]"
-                alt="Moonprice Trophy"
-                src="/moonprice_trophy.png"
-                width={42}
-                height={34}
-              />
-            </div>
           </div>
 
           {/* Desktop nav */}

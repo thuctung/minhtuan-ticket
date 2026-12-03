@@ -1,5 +1,5 @@
 {
-  "title": "Khám phá Du lịch Đà Nẵng cùng Moon Prince",
+  "title": "Khám phá Du lịch Đà Nẵng cùng Minh Tuấn Travel",
   "benefits": {
     "fast_ticket": "Nhận vé nhanh chóng",
     "member": "Đăng kí hội viên để nhận ưu đãi",
@@ -20,9 +20,12 @@
   "add_to_cart": "Thêm giỏ hàng",
   "learn_more": "Tìm hiểu thêm",
   "ticket_multiple": "Vé phải là bội của",
+  "minimumQuantity": "Số lượng tối thiểu ",
   "search_placeholder": "Nhập để tìm...",
   "quantity": "Số lượng",
   "view_details": "Xem chi tiết",
   "show_less": "Ẩn bớt",
-  "regular_ticket": "Vé thường"
+  "regular_ticket": "Vé thường",
+  "childTicketPolicy": "Trẻ em từ 1m đến 1m4 tính vé trẻ em. Trẻ em dưới 1m được miễn phí khi đi kèm người lớn.",
+  "seniorTicketPolicy": "Trẻ em từ 1m đến 1m4 tính vé trẻ em. Người cao tuổi từ đủ 70 tuổi trở lên được miễn phí. Trẻ em dưới 1m được miễn phí."
 }

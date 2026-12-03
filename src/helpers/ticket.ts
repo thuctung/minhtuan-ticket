@@ -67,7 +67,7 @@ export const downloadTicketPDF = async (
   tickets: TicketResultQRType[],
   focTicket: TicketResultQRType[]
 ) => {
-  const PAGE_W = 270;
+  const PAGE_W = 300;
   const PAGE_H = 700;
   const pdf = new jsPDF({
     unit: "px",
@@ -90,7 +90,7 @@ export const downloadTicketPDF = async (
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
-    img.src = "/moonlogo.png";
+    img.src = "/logo1.png";
   });
   const logo = LogoBySite[finalList[0].siteCode as keyof typeof LogoBySite] ?? LogoBySite.HLS;
 
@@ -154,7 +154,7 @@ export const downloadTicketPDF = async (
 
     pdf.setFontSize(11);
     pdf.setFont("Roboto", "bold");
-    const leftTextQR = 140;
+    const leftTextQR = 150;
     let yTextQR = y + 20;
     //  ===== SITE =====
     pdf.setTextColor(...GREEN_LABEL);
@@ -180,6 +180,16 @@ export const downloadTicketPDF = async (
       pdf.setTextColor(...TEXT_DARK);
       pdf.text(t.restaurantName, leftTextQR + 33, yTextQR);
     }
+
+    // ===== SHOW TIME =====
+    if (t.showTime) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Thời gian/Time:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.showTime, leftTextQR + 60, yTextQR);
+    }
+
     // ===== PRICE =====
     yTextQR += 14;
     pdf.setTextColor(...GREEN_LABEL);
@@ -200,13 +210,25 @@ export const downloadTicketPDF = async (
       yTextQR
     );
 
+    // ===== RES NO =====
+    if (t.reservationNo) {
+      pdf.setFontSize(9);
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Mã đặt chỗ/Res No:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.reservationNo, leftTextQR + 61, yTextQR);
+    }
+
+    pdf.setFontSize(13);
+
     // ===== FLOOR =====
     if (t.floorName) {
       yTextQR += 14;
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Tầng/Floor:", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.floorName, leftTextQR + 44, yTextQR);
+      pdf.text(t.floorName, leftTextQR + 52, yTextQR);
     }
     // ===== ZONE =====
     if (t.secName) {
@@ -214,17 +236,28 @@ export const downloadTicketPDF = async (
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Zone: ", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.secName, leftTextQR + 23, yTextQR);
+      pdf.text(t.secName, leftTextQR + 27, yTextQR);
     }
 
     // ===== TABLE =====
-    if (t.secName) {
+    if (t.tableNum) {
       yTextQR += 14;
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Bàn/Table:", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
-      pdf.text(t.tableNum + "", leftTextQR + 42, yTextQR);
+      pdf.text(t.tableNum + "", leftTextQR + 49, yTextQR);
     }
+
+    if (t.restaurantName) {
+      pdf.setFontSize(9);
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Thời gian sử dụng nhà hàng:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.date_use, leftTextQR + 86, yTextQR);
+    }
+
+    pdf.setFontSize(11);
 
     y += 145;
     pdf.setTextColor(...GREEN_LABEL);
@@ -320,20 +353,20 @@ export const downloadTicketPDF = async (
     const r = 2;
     pdf.setFillColor(...GREEM_BRIGHT);
     // pdf.roundedRect(8, PAGE_H - 34, PAGE_W - 16, 26, r, r, "F");
-    pdf.rect(8, PAGE_H - 44, PAGE_W - 16, r, "F");
+    pdf.rect(8, PAGE_H - 50, PAGE_W - 16, r, "F");
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("Roboto", "normal");
     pdf.setFontSize(12);
-    pdf.text("Moon Prince", PAGE_W / 2 - 28, PAGE_H - 22, { align: "center" });
+    pdf.text("Công Ty TNHH MTV Minh Tuấn Travel", PAGE_W / 2, PAGE_H - 30, {
+      align: "center",
+    });
 
     pdf.setFont("Roboto", "normal");
-    pdf.setFontSize(9);
-    pdf.text(`· Hotline: ${PHONE_FILE_PDF}`, PAGE_W / 2 + 40, PAGE_H - 22, {
+    pdf.setFontSize(10);
+    pdf.text(`Hotline: ${PHONE_FILE_PDF}`, PAGE_W / 2, PAGE_H - 15, {
       align: "center",
     });
   }
-
-  pdf.save(`${dayjs(new Date()).format(FULL_DATE_FORMAT)}.pdf`);
 };
 
 export const rebuildDataTicket = (
@@ -362,23 +395,24 @@ export const rebuildDataTicket = (
         ticketNumber: ticketChild.ticketNumber,
         validDateFrom: ticketChild.validDateFrom,
         validDateTo: ticketChild.validDateTo,
-        verifyCode: ticketChild.verifyCode,
         status: ticketChild.status,
-        floorName: ticketChild.floorName,
-        tableNum: ticketChild.tableNum,
-        secName: ticketChild.secName,
-        secNum: ticketChild.secNum,
-        reservationNo: ticketChild.reservationNo,
-
+        verifyCode: ticketChild.verifyCode,
         orderCode: finalList.orderCode,
         orderId,
         date_use,
         pnr: finalList.pnr,
+
         publicPrice: ticketItemSelect?.publicPrice || 0,
         siteName: ticketItemSelect?.siteName || "",
         restaurantName: ticketItemSelect?.restaurantName,
         personType: ticketItemSelect?.personType,
         time: ticketItemSelect?.time,
+        showTime: ticketItemSelect?.showTime,
+        reservationNo: ticketChild.reservationNo,
+        secNum: ticketChild.secNum,
+        secName: ticketChild.secName,
+        tableNum: ticketChild.tableNum,
+        floorName: ticketChild.floorName,
       };
     })
   );
@@ -390,14 +424,14 @@ export const year2Digit = new Date().getFullYear().toString().slice(-2);
 
 export const generateThirdPartyCode = (in_system: boolean): string => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  const length = in_system ? 7 : 14;
+  const length = in_system ? 10 : 14;
   const randomValues = crypto.getRandomValues(new Uint32Array(length));
   const code = Array.from(randomValues, (value) => {
     return chars[value % chars.length];
   }).join("");
 
   if (in_system) {
-    return `${year2Digit}moonprice${code}`;
+    return `${year2Digit}MOON${code}`;
   }
   return code;
 };

@@ -31,7 +31,6 @@ const getAmountAndQuantity = (orders: OrderHistory[]) => {
 export default function OrderSuccessController({ code, orders }: OrderSuccessControllerProps) {
   const { t } = useTranslation();
   const firstItem = get(orders, 0);
-  console.log("orders", orders);
   const [totalAmount, totalTicket] = getAmountAndQuantity(orders);
 
   const { clear: clearCart } = useCartStore((s) => s);
@@ -214,7 +213,6 @@ function TicketCard({ order, t }: { order: OrderHistory; t: Function }) {
             value={dayjs(order.date_use).format(BASIC_DATE_FORMAT)}
           />
           <Info label={t("cart.quantity")} value={order.quantity} />
-          {order.status_payment && <Info label="Người sử dụng" value={order.status_payment} />}
         </dl>
       </div>
 

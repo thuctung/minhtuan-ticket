@@ -95,6 +95,7 @@ export type AdminReportResponseType = {
   third_party_number: number;
   status: string;
   site_code: string;
+  order_code: string;
 };
 
 export type OrderItemType = {
@@ -119,4 +120,18 @@ export type OrderType = {
   fullname: string;
   status_payment: string;
   order_items: OrderItemType[];
+};
+
+export type CompanyType = {
+  company_code: string;
+  company_name: string;
+  id: string;
+};
+
+export type LocationType = {
+  code: string;
+  en: string;
+  ko: string;
+  zh: string;
+  name: string;
 };

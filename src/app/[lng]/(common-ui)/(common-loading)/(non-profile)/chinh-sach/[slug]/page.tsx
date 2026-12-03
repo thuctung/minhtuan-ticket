@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, lng } = await params;
   const { t } = await getTranslation(lng);
   const policy = getPolicy(slug);
-  if (!policy) return { title: "Không tìm thấy chính sách | Moon Prince" };
+  if (!policy) return { title: "Không tìm thấy chính sách | Minh Tuấn Travel" };
 
   return {
-    title: `${t(policy.title)} | Moon Prince`,
+    title: `${t(policy.title)} | Minh Tuấn Travel`,
     description: policy.summary,
   };
 }

@@ -10,6 +10,7 @@ import {
 } from "./api";
 import {
   AgentPriceType,
+  ProductBanaType,
   ProductSubmitType,
   ResultListProductType,
   SiteType,
@@ -31,6 +32,7 @@ import AffilateBooking from "./Affilate";
 import { useCommonStore } from "@/stores/useCommonStore";
 import { useCartStore } from "@/stores/useCartStore";
 import { ROLES } from "@/commons/constant";
+import { toast } from "react-toastify";
 
 const initFormValues = {
   email: "",
@@ -63,7 +65,7 @@ export default function GetTicketForm({
 
   const [loading, setLoading] = useState(false);
 
-  const [listProduct, setListProductSun] = useState<ResultListProductType[]>([]);
+  const [listProduct, setListProductSun] = useState<ProductBanaType[]>([]);
 
   const [agentPriceDefault, setAgentPriceDefault] = useState(0);
 
@@ -78,8 +80,7 @@ export default function GetTicketForm({
   }, [listSite, siteCode]);
 
   const selectedLines = useMemo(() => {
-    const listProductSeletect = listProduct.flatMap((item) => item.ticket);
-    return listProductSeletect.filter((t) => (quantities[t.code] ?? 0) > 0);
+    return listProduct.filter((t) => (quantities[t.code] ?? 0) > 0);
   }, [listProduct, quantities]);
 
   const totalTickets = selectedLines.reduce((sum, t) => sum + (quantities[t.code] ?? 0), 0);
@@ -151,6 +152,12 @@ export default function GetTicketForm({
   const handleBuyTicket = () => {
     setLoading(true);
     const products: ProductSubmitType[] = selectedLines.map((item) => {
+      if (item.minQuantity && quantities[item.code] < item.minQuantity) {
+        toast.error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        setLoading(false);
+        throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+      }
+
       const priceSell = getPriceAgentAndMultiple(item, formType, mapAgentPrice, agentPriceDefault);
       const publicPrice =
         item.multiple > 1 ? Math.ceil(item.publicPrice / item.multiple) : item.publicPrice;
@@ -158,7 +165,7 @@ export default function GetTicketForm({
         productCode: item.code,
         siteCode: siteCode,
         quantity: quantities[item.code],
-        usageDate: item?.pricePolicy?.usageDate || "",
+        usageDate: dayjs(formData.date_use, BASIC_DATE_FORMAT).format(SERVER_DATE_FORMAT) || "",
         usageDateTo: item?.pricePolicy?.validDateTo || "",
         performanceId: item?.performances?.[0]?.performanceId || "",
         productsName: item.name,

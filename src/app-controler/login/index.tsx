@@ -35,8 +35,12 @@ export default function Login() {
     if (user) {
       if (user.role === ROLES.ADMIN) {
         router.push("/admin");
-      } else if (user.status === STATUS_COMMON_TYPE.APPROVED) {
-        router.push("/affiliate");
+      } else if (user.role === ROLES.AFFILIATE) {
+        if (user.agent_level === ROLES.REGISTER) {
+          router.push("/member");
+        } else if (user.status === STATUS_COMMON_TYPE.APPROVED) {
+          router.push("/affiliate");
+        }
       }
     } else {
       setLoading(false);
@@ -57,8 +61,8 @@ export default function Login() {
         {/* Header */}
         <div className="flex flex-col items-center text-center">
           <Image
-            src="/moonlogo.png"
-            alt="Moon Prince"
+            src="/logo1.png"
+            alt="Minh Tuấn Travel"
             width={56}
             height={56}
             className="object-contain mix-blend-multiply"
@@ -153,7 +157,7 @@ export default function Login() {
           <button
             disabled={isLogin || loading}
             type="submit"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2400f2] to-[#6d55f7] text-sm font-semibold text-white  hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#61a05e]/30 disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#6cae69] to-[#559652] text-sm font-semibold text-white shadow-[0_4px_12px_-2px_rgba(97,160,94,0.5)] transition-all hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#61a05e]/30 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? (
               <>

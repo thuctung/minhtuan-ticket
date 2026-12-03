@@ -43,7 +43,12 @@ import { ClientOrderItem, CustomerOrderType } from "../checkout-client/type";
 
 import BankTransferQR from "../affi/topup/components/qrToBank";
 import { paymentMomo, paymentOnePay } from "./apis";
-import { getTicketForCustomer, PRODUCT_SELECTED_LOCALE } from "./helper";
+import {
+  CURRENT_ORDER_DATA,
+  getTicketForCustomer,
+  PRODUCT_SELECTED_LOCALE,
+  sendMailTicketInSystem,
+} from "./helper";
 
 const initOrderData = {
   dateUse: "",
@@ -99,7 +104,10 @@ export default function CartController() {
   const [currentOrderData, setCurrentOrderData] = useState<any>(initOrderData);
   const [productSelected, setProductSelected] = useState<ProductSubmitType[]>([]);
 
-  const currentSite = useMemo(() => getSideItem(siteCode, siteList), [siteCode, siteList]);
+  const currentSite = useMemo(
+    () => getSideItem(formData.site_code, siteList),
+    [formData.site_code, siteList]
+  );
 
   useEffect(() => {
     getSites();
@@ -192,7 +200,6 @@ export default function CartController() {
 
   const handleBuyTicket = async () => {
     const paymentCode = getCodeTopup(TYPE_TRANSFER.CUSTOMER);
-
     const in_system = currentSite?.in_system || false;
     const thirdPartyNum = generateThirdPartyCode(in_system);
     const { email, phone, fullname } = customerInfo;
@@ -209,7 +216,7 @@ export default function CartController() {
         siteCode: site_code,
         siteName: site_name,
         quantity: item.quantity,
-        usageDate: item.product?.pricePolicy?.usageDate || "",
+        usageDate: dayjs(formData.date_use, BASIC_DATE_FORMAT).format(SERVER_DATE_FORMAT) || "",
         usageDateTo: item.product?.pricePolicy?.validDateTo || "",
         performanceId: item.product?.performances?.[0]?.performanceId || "",
         productsName: item.product.name,
@@ -256,15 +263,32 @@ export default function CartController() {
     const orderID = await customerCreateOrderTicket(dataSubmit);
 
     if (orderID) {
+      const orderData = {
+        orderCode: dataOrderSunWorld.orderCode,
+        products,
+        orderId: orderID,
+        dateUse: formData.date_use,
+        siteCode: formData.site_code,
+        formData,
+        thirdPartyNum,
+        in_system,
+        paymentCode,
+        siteName: site_name,
+      };
+      if (payment === "momo" || payment === "card") {
+        if (!in_system) {
+          localStorage.setItem(PRODUCT_SELECTED_LOCALE, JSON.stringify(products));
+        }
+        localStorage.setItem(CURRENT_ORDER_DATA, JSON.stringify(orderData));
+      }
+
       switch (payment) {
         case "momo": {
-          localStorage.setItem(PRODUCT_SELECTED_LOCALE, JSON.stringify(products));
           handlePayMomo(orderCode);
           break;
         }
         case "card": {
-          localStorage.setItem(PRODUCT_SELECTED_LOCALE, JSON.stringify(products));
-          handlePayOnePay(orderCode, paymentCode);
+          handleOnePay(orderCode, paymentCode);
           break;
         }
         default: {
@@ -275,22 +299,21 @@ export default function CartController() {
             amount: totalPayment,
           });
           setOpenQR(true);
-          setCurrentOrderData({
-            orderCode: dataOrderSunWorld.orderCode,
-            products,
-            orderId: orderID,
-            dateUse: formData.date_use,
-            siteCode,
-            formData,
-            thirdPartyNum,
-            in_system,
-            paymentCode,
-            siteName: site_name,
-          });
+          setCurrentOrderData(orderData);
         }
       }
+
       // CANCLE ORDER TIMEOUT :
       timeCancelOrderRef.current = setTimeout(() => cancleOrderTimeout(orderID), 10 * 60 * 1000); // 10m
+    }
+  };
+
+  const handleOnePay = async (orderCode: string, paymentCode: string) => {
+    const { payment_url } = await paymentOnePay(orderCode, paymentCode);
+    if (payment_url) {
+      window.location.href = payment_url;
+    } else {
+      toast.error("Không tạo được thanh toán");
     }
   };
 
@@ -298,15 +321,6 @@ export default function CartController() {
     const { payUrl } = await paymentMomo(orderCode, totalPayment);
     if (payUrl) {
       window.location.href = payUrl;
-    } else {
-      toast.error("Không tạo được thanh toán");
-    }
-  };
-
-  const handlePayOnePay = async (orderCode: string, paymentCode: string) => {
-    const { payment_url } = await paymentOnePay(orderCode, paymentCode);
-    if (payment_url) {
-      window.location.href = payment_url;
     } else {
       toast.error("Không tạo được thanh toán");
     }
@@ -320,7 +334,10 @@ export default function CartController() {
     }
     const { in_system } = currentOrderData;
     if (in_system) {
-      // sendMailTicketInSystem();
+      await sendMailTicketInSystem(currentOrderData, () => {
+        setCurrentOrderData(initOrderData);
+        route.push(`/order-success/${currentOrderData.thirdPartyNum}`);
+      });
       return;
     } else {
       await getTicketForCustomer({
@@ -355,40 +372,50 @@ export default function CartController() {
   };
 
   const handleCancleBooking = async () => {
-    await cancleBooking(currentOrderData.orderCode);
+    if (!currentOrderData.in_system) {
+      await cancleBooking(currentOrderData.orderCode);
+    }
     cancleOrderTimeout(currentOrderData.orderId, ERROR_MESSAGE.USER_CANCLE, false);
     handleDoneQR();
   };
 
   useEffect(() => {
-    if (qrPaymant?.code) {
-      chanenSupbase.current = clientSupbase
-        .channel(`check-payment-${qrPaymant.code}`)
-        .on(
-          "postgres_changes",
-          {
-            event: "UPDATE",
-            schema: "public",
-            table: DB_TABLE_NAME.ORDERS,
-            filter: `payment_code=eq.${qrPaymant.code}`,
-          },
-          (payload) => {
-            if (payload.new.status_payment === STATUS_COMMON_TYPE.SUCCESS) {
-              toast.success(t("cart.payment_success"));
-              clientSupbase.removeChannel(chanenSupbase.current);
-              getTicketSuccess();
-            } else if (payload.new.status_payment === STATUS_COMMON_TYPE.ERROR) {
-              toast.error(t("cart.payment_failed"));
-              handleDoneQR();
-            }
-          }
-        )
-        .subscribe((status, err) => {});
+    if (!qrPaymant?.code) return;
 
-      return () => {
-        clientSupbase.removeChannel(chanenSupbase.current);
-      };
-    }
+    const channel = clientSupbase
+      .channel(`check-payment-${qrPaymant.code}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "orders",
+          filter: `payment_code=eq.${qrPaymant.code}`,
+        },
+        (payload) => {
+          const newData = payload.new;
+
+          if (newData.status_payment === STATUS_COMMON_TYPE.SUCCESS) {
+            toast.success(t("cart.payment_success"));
+
+            clientSupbase.removeChannel(channel);
+
+            getTicketSuccess();
+          } else if (newData.status_payment === STATUS_COMMON_TYPE.ERROR) {
+            toast.error(t("cart.payment_failed"));
+            handleDoneQR();
+            clientSupbase.removeChannel(channel);
+          }
+        }
+      )
+      .subscribe((status, err) => {
+        console.log("Realtime status:", status);
+        console.log("Realtime error:", err);
+      });
+
+    return () => {
+      clientSupbase.removeChannel(channel);
+    };
   }, [qrPaymant?.code]);
 
   const buttonLabel = submitting

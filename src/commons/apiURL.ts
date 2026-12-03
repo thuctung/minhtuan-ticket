@@ -1,5 +1,7 @@
 export const REGISTER_AFFILIATE = "/api/auth/register";
 
+export const CREATE_MEMBER = "/api/auth/create-member";
+
 export const GET_LIST_AFFILIATE = "/api/auth/admin/affi/getlist";
 
 export const ADD_MONEY_FOR_STAFF = "/api/auth/admin/affi/add-money";
@@ -32,6 +34,8 @@ export const CREATE_EDIT_AGENT = "/api/auth/admin/agents/create";
 export const DELETE_AGENT = "/api/auth/admin/agents/delete";
 
 export const GET_AGENT_PRICE = "/api/auth/admin/products/get-agent-price";
+
+export const DELETE_PRODUCT = "/api/auth/admin/products/delete-product";
 
 export const CREATE_AGENT_PRICE = "/api/auth/admin/price/create";
 
@@ -83,6 +87,12 @@ export const GET_SITE_BY_FORM_TYPE = "/api/auth/admin/sites/get-site-by-form-typ
 
 export const GET_ALL_SITE = "/api/auth/admin/sites/get-all-site";
 
+export const DELETE_SITE_IMAGE = "/api/auth/admin/sites/delete-image";
+
+export const GET_COMPANYS = "/api/auth/admin/company/get-list";
+
+export const GET_LOCATIONS = "/api/auth/admin/location/get-list";
+
 export const UPDATE_SITE = "/api/auth/admin/sites/update-site";
 
 export const GET_PROD = "/api/auth/admin/sites/update-site";
@@ -91,11 +101,11 @@ export const GET_PRODUCT_PARAMS = "/api/auth/admin/ticket-price/get-products";
 
 export const UPDATE_PRODUCT = "/api/auth/admin/products/update";
 
-export const DELETE_PRODUCT = "/api/auth/admin/ticket-price/delete-product";
-
 export const UPDATE_PRODUCT_PRICES = "/api/auth/admin/products/sync-product/update-price";
 
 export const UPDATE_AGENT_PRICE_AND_TYPE = "/api/auth/admin/products/update-price-agent";
+
+export const GET_PRODUCT_BY_SITE = "/api/auth/admin/products/get-list-by-site";
 
 export const GET_PRODUCT_FILTER = "/api/auth/admin/products/get-list-filter";
 
@@ -119,6 +129,8 @@ export const RH_UPDAE_BALANCE_HISTORY = "/api/auth/admin/refun-ticket/return-mon
 export const RH_UPDATE_ORDER_ITEM_CANCLE = "/api/auth/admin/refun-ticket/update-oder-item-cancel";
 
 export const RH_GET_PRICE_ORDER_ITEM = "/api/auth/admin/refun-ticket/get-price-order-item";
+
+export const GET_TICKETS_SUCCESS = "/api/auth/admin/history/get-tickets-success";
 
 // Sun API
 export const LOGIN_SUN_SYSTEM = "/api/auth/affiliate/get-ticket/login-sun-system";

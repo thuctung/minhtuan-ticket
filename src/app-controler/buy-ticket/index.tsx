@@ -40,6 +40,7 @@ import ProductCard from "./components/ProductCard";
 import SummaryCustomer from "./components/SumaryCustomer";
 import { getListCategory } from "../admin/product-mgt/api";
 import { get } from "lodash";
+import { getProductSunAndSystem } from "./api";
 
 export default function BuyTicketController() {
   const { t, lng } = useTranslation();
@@ -58,7 +59,7 @@ export default function BuyTicketController() {
     setFormData,
   } = useCartStore((s) => s);
 
-  const [listProduct, setListProductSun] = useState<ResultListProductType[]>([]);
+  const [listProduct, setListProductSun] = useState<ProductBanaType[]>([]);
   const [agentPriceDefault, setAgentPriceDefault] = useState(0);
   const [mapAgentPrice, setMapAgentPrice] = useState<Map<string, AgentPriceType>>(new Map());
   const [listCategory, setListCategory] = useState<CategorySubmitType[]>([]);
@@ -80,17 +81,21 @@ export default function BuyTicketController() {
   const priceLevel = profile?.email ? ROLES.REGISTER : ROLES.CUSTOMER;
 
   const [tickets, personTypes] = useMemo(() => {
-    let listTicket: ProductBanaType[] = [];
-    const listPersonType: string[] = [];
+    let resultList: ProductBanaType[] = [];
+    const listPersonType: Map<string, string> = new Map();
     listProduct.forEach((item) => {
-      listTicket = listTicket.concat([...item.ticket]);
-      listPersonType.push(item.personType);
+      listPersonType.set(item.personType, item.personType);
+      resultList.push({
+        ...item,
+        pinalPrice: getPriceAgentAndMultiple(
+          item,
+          ROLES.CUSTOMER,
+          mapAgentPrice,
+          agentPriceDefault
+        ),
+      });
     });
-    listTicket = listTicket.map((items) => ({
-      ...items,
-      pinalPrice: getPriceAgentAndMultiple(items, ROLES.CUSTOMER, mapAgentPrice, agentPriceDefault),
-    }));
-    return [listTicket.sort((a, b) => (a.order ?? 1) - (b.order ?? 1)), listPersonType];
+    return [resultList, Array.from(listPersonType.values())];
   }, [listProduct, mapAgentPrice, agentPriceDefault]);
 
   const listProductFilter = useMemo(() => {
@@ -112,7 +117,7 @@ export default function BuyTicketController() {
 
     let data: any = [];
     if (currentSite && currentSite.company_code === "SUNWORLD") {
-      data = await getProductBySiteSun(
+      data = await getProductSunAndSystem(
         code,
         dayjs(formData.date_use, BASIC_DATE_FORMAT).format(SERVER_DATE_FORMAT)
       );
@@ -224,8 +229,8 @@ export default function BuyTicketController() {
                     <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3.5 text-sm text-amber-700">
                       <AlertCircle size={18} className="mt-0.5 shrink-0" />
                       <div>
-                        <p className="font-medium">{geNoteSiteCode(siteCode)}</p>
-                        <p className="mt-0.5 text-amber-600/90">{t("buyticket.identity_notice")}</p>
+                        <p className="font-medium">{t(geNoteSiteCode(formData.site_code))}</p>
+                        <p className="mt-2 text-amber-600/90">{t("buyticket.identity_notice")}</p>
                       </div>
                     </div>
                     {listProductFilter.map((ticket) => (

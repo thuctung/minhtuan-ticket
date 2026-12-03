@@ -4,11 +4,16 @@ import DatePickerCustom from "@/components/ui/date-picker";
 import DropdownSearch from "@/components/ui/dropdown-search";
 import { SiteType } from "@/types/ticket";
 import { Info, Search } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { toDate } from "../contants";
 import { FormDataType } from "../type";
 import { useTranslation } from "@/lib/i18n/client";
 import { get } from "lodash";
+import { SITE_CODES } from "@/commons/constant";
+import dayjs from "dayjs";
+import { BASIC_DATE_FORMAT } from "@/helpers/dateTime";
+import CreateMemberForm from "@/components/ui/create-member";
+import { useProfileStore } from "@/stores/useProfileStore";
 
 type SearchBarProp = {
   siteList: SiteType[];
@@ -25,10 +30,25 @@ export default function SearchBar({
 }: SearchBarProp) {
   const { t, lng } = useTranslation();
 
+  const { profile } = useProfileStore((state: any) => state);
+
+  const [createMemberOpen, setCreateMemberOpen] = useState(false);
+
   const lisStateCover = useMemo(
     () => siteList.map((item) => ({ value: item.code, label: get(item, lng, item.name) })),
     [siteList]
   );
+
+  const maxDate = useMemo(() => {
+    const date = new Date();
+
+    if (formData.site_code === SITE_CODES.NUITHANTAI) {
+      date.setDate(date.getDate() + 3);
+    } else {
+      date.setMonth(date.getMonth() + 3);
+    }
+    return dayjs(date).format(BASIC_DATE_FORMAT);
+  }, [formData.site_code, toDate]);
 
   return (
     <section className="relative z-10 mx-auto -mt-16 ">
@@ -53,6 +73,7 @@ export default function SearchBar({
               value={formData.date_use}
               onChange={(value: any) => onChangeFormData("date_use", value)}
               minDate={toDate}
+              maxDate={maxDate}
               className="shadow-none border border-gray-200 h-12 rounded-xl"
             />
           </div>
@@ -65,21 +86,25 @@ export default function SearchBar({
           </button>
         </div>
 
-        <div className="mt-5 flex items-start gap-2 text-sm text-gray-500">
-          <Info size={16} className="mt-0.5 shrink-0" />
-          <span>
-            <a
-              href="/uu-dai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-amber-600 underline"
-            >
-              {t("buyticket.register_now")}
-            </a>{" "}
-            {t("buyticket.get_offers")}
-          </span>
-        </div>
+        {!profile?.user_id ? (
+          <div className="mt-5 flex items-start gap-2 text-sm text-gray-500">
+            <Info size={16} className="mt-0.5 shrink-0" />
+            <span>
+              <span
+                rel="noopener noreferrer"
+                className="cursor-pointer font-medium text-amber-600 underline"
+                onClick={() => setCreateMemberOpen(true)}
+              >
+                {t("buyticket.register_now")}
+              </span>{" "}
+              {t("buyticket.get_offers")}
+            </span>
+          </div>
+        ) : null}
       </div>
+      {createMemberOpen && (
+        <CreateMemberForm open={createMemberOpen} onOpenChange={setCreateMemberOpen} />
+      )}
     </section>
   );
 }

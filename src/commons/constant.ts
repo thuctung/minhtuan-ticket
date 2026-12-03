@@ -29,6 +29,7 @@ export const STATUS_COMMON_TYPE = {
   CANCELED: "CANCELED",
   ACTIVE: "ACTIVE",
   ONHOLD: "ONHOLD",
+  PROCESSING: "PROCESSING",
 };
 
 export const LIMIT_TABLE = 10;
@@ -69,6 +70,11 @@ export const SIDEBAR_ADMIN: MenuMgtType[] = [
     link: "/admin/product-mgt",
     lable: "Thông tin giá vé",
     icon: "M4 5a2 2 0 00-2 2v2a2 2 0 012 2 2 2 0 010 4v2a2 2 0 002 2h12a2 2 0 002-2v-2a2 2 0 010-4 2 2 0 012-2V7a2 2 0 00-2-2H4zm5 3a1 1 0 112 0v8a1 1 0 11-2 0V8z",
+  },
+  {
+    link: "/admin/profile",
+    lable: "Thông tin",
+    icon: "M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z",
   },
 ];
 
@@ -149,6 +155,10 @@ export const DB_TABLE_NAME = {
   AGENT_PRICE_DEFAULT: "dafault_agent_price",
   FUNC_ONEPAY_FINALIZE_PAYMENT: "onepay_finalize_payment",
   ONEPAY_TRANSACTIONS: "onepay_transactions",
+  LOCATION: "location",
+  COMPANYS: "companys",
+  LINK_IMAGE_SITE: "link_image_site",
+  STORAGE_IMAGE: "images",
 };
 
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
