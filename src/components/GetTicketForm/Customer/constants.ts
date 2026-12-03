@@ -1,4 +1,5 @@
 import { SITE_CODES } from "@/commons/constant";
+import { ProductBanaType } from "@/types/ticket";
 import {
   DoorOpen,
   CableCar,

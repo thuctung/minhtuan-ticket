@@ -7,6 +7,7 @@ export async function POST(req: Request) {
     const { data }: any = await sunWorldApi.post(`/ota/ticket/listing`, body);
     return NextResponse.json(data, { status: 200 });
   } catch (e) {
+    console.error("Error in ticket-listing API:", e);
     return NextResponse.json(e, { status: 500 });
   }
 }

@@ -77,9 +77,9 @@ export default function GetTicketPageControler() {
       products,
       order_id,
       date_use,
-      email: profile.email || "",
-      fullname: profile.full_name || "",
-      phone: profile.phone || "",
+      email: "demo1@gmail.com",
+      fullname: "nguyen van a",
+      phone: "0987654321",
       haveFOC,
     };
     if (order_id) {

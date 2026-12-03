@@ -1,11 +1,11 @@
 import { CATEGORY_STYLES } from "./type";
 import { formatVND } from "@/helpers/money";
 import { ProductBanaType } from "@/types/ticket";
-import React, { useState } from "react";
+import React from "react";
 import { getPriceAgentAndMultiple, PRODUCT_TYPE } from "../constants";
 
-import { featues, FEATURE_ICON_BANA, getBgImg } from "./constants";
-import { ChevronDown, Compass, Minus, Plus } from "lucide-react";
+import { getBgImg } from "./constants";
+import { Minus, Plus } from "lucide-react";
 
 interface Props {
   ticket: ProductBanaType;
@@ -21,14 +21,7 @@ const TicketCard = React.memo(({ ticket, setQty, quantities, formType, agentPric
     badgeText: "text-green-500",
     iconBg: "bg-green-400",
   };
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
-  const toggleExpand = (id: string) => {
-    setExpandedItems((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
+
   const bgImage = getBgImg(ticket.personType, ticket?.site_code);
 
   const handleChangeQuantity = (ticket: ProductBanaType, value: number, input = false) => {
@@ -40,7 +33,7 @@ const TicketCard = React.memo(({ ticket, setQty, quantities, formType, agentPric
     } else {
       num += value;
     }
-    setQty(ticket.code, value);
+    setQty(ticket.code, num);
   };
   return (
     <div
@@ -80,6 +73,9 @@ const TicketCard = React.memo(({ ticket, setQty, quantities, formType, agentPric
             {ticket.multiple > 1 ? (
               <p className="text-sm text-[red] leading-snug">{`Số vé phải là bội của: ${ticket.multiple}`}</p>
             ) : null}
+            {ticket.minQuantity > 1 ? (
+              <p className="text-sm text-[red] leading-snug">{`Mua tối thiểu: ${ticket.minQuantity} vé`}</p>
+            ) : null}
           </div>
         </div>
 
@@ -90,7 +86,7 @@ const TicketCard = React.memo(({ ticket, setQty, quantities, formType, agentPric
             <button
               aria-label="Giảm số lượng"
               onClick={() => handleChangeQuantity(ticket, -ticket.multiple)}
-              disabled={!quantities}
+              disabled={quantities <= 0}
               className="flex h-5 w-6 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:opacity-30"
             >
               <Minus size={14} />

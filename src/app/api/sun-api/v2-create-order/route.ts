@@ -56,7 +56,7 @@ export async function POST(req: Request) {
         const { focTickets, customerTickets } = getTicketFOCAndCutomer(ticketBuild);
 
         return NextResponse.json(
-          { data: { focTickets, customerTickets }, messages: "" },
+          { data: { focTickets, customerTickets, dataSunworld }, messages: "" },
           { status: 200 }
         );
       } else {
@@ -67,6 +67,7 @@ export async function POST(req: Request) {
           {
             data: { focTickets: [], customerTickets: [] },
             messages: "Lỗi khi lưu thông tin vé. Vui lòng liên hệ hỗ trợ",
+            dataSunworld,
           },
           { status: 200 }
         );

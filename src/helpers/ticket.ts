@@ -213,7 +213,7 @@ export const downloadTicketPDF = async (
     }
 
     // ===== TABLE =====
-    if (t.secName) {
+    if (t.tableNum) {
       yTextQR += 14;
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Bàn/Table:", leftTextQR, yTextQR);

@@ -172,6 +172,7 @@ export type ProductBanaType = {
   openTime: string;
   description?: string;
   order?: number;
+  minQuantity: number;
 };
 
 export type ProductSubmitType = {

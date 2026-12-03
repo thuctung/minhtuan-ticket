@@ -24,6 +24,7 @@ import { CUSTOMER } from "@/commons/constant";
 import { useSearchParams } from "next/navigation";
 import CustomerForm from "./Customer";
 import AffilateBooking from "./Affilate";
+import { toast } from "react-toastify";
 
 const initFormValues = {
   email: "thuctung190298@gmail.com",
@@ -133,7 +134,10 @@ export default function GetTicketForm({
     setLoading(true);
     const products: ProductSubmitType[] = selectedLines.map((item) => {
       const priceSell = getPriceAgentAndMultiple(item, formType, agentPrice);
-
+      if (item.minQuantity > 1 && (quantities[item.code] ?? 0) < item.minQuantity) {
+        toast.error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+        throw new Error(`Số  vé ${item.name} phải mua tối thiểu là ${item.minQuantity}`);
+      }
       return {
         productCode: item.code,
         siteCode: siteCode,
