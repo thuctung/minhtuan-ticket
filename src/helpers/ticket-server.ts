@@ -22,7 +22,11 @@ export const downloadTicketPDFServer = async (
   tickets: TicketResultQRType[],
   focTicket: TicketResultQRType[]
 ) => {
+<<<<<<< HEAD
   const PAGE_W = 300;
+=======
+  const PAGE_W = 270;
+>>>>>>> 67e3513 (Update webseite ver2)
   const PAGE_H = 700;
   const pdf = new jsPDF({
     unit: "px",
@@ -41,7 +45,7 @@ export const downloadTicketPDFServer = async (
   pdf.addFont("Roboto-Bold.ttf", "Roboto", "bold");
 
   // Load logos
-  const minhTuanlogo = getImage("/logo1.png");
+  const moonPrice = getImage("/moonlogo.png");
 
   const logo = LogoBySite[finalList[0].siteCode as keyof typeof LogoBySite] ?? LogoBySite.HLS;
 
@@ -49,7 +53,12 @@ export const downloadTicketPDFServer = async (
 
   // Colors dùng xuyên suốt (theo đúng mẫu thiết kế)
   const GREEM_BRIGHT = [97, 160, 94] as const; // dải tiêu đề / nút "Mã vé" / footer
+<<<<<<< HEAD
   const GREEN_LABEL = [97, 160, 94] as const; // chữ label màu đỏ
+=======
+  const RED_DARK = [120, 14, 14] as const; // badge "MÃ ĐƠN"
+  const GREEN_LABEL = [180, 20, 24] as const; // chữ label màu đỏ
+>>>>>>> 67e3513 (Update webseite ver2)
   const TEXT_DARK = [40, 30, 30] as const;
   const TEXT_GUIDE = [70, 55, 55] as const;
 
@@ -74,7 +83,11 @@ export const downloadTicketPDFServer = async (
 
     // ===== HEADER: 2 logo =====
     pdf.addImage(sunWorldLogo, "PNG", 18, y, 70, 35);
+<<<<<<< HEAD
     pdf.addImage(minhTuanlogo, "PNG", PAGE_W - 50, y + 5, 30, 22);
+=======
+    pdf.addImage(moonPrice, "PNG", PAGE_W - 50, y + 5, 30, 22);
+>>>>>>> 67e3513 (Update webseite ver2)
 
     y += 34;
 
@@ -94,7 +107,11 @@ export const downloadTicketPDFServer = async (
 
     const leftX = 18;
     // ===== QR BOX =====
+<<<<<<< HEAD
     y += 20;
+=======
+    y += 17;
+>>>>>>> 67e3513 (Update webseite ver2)
     const qr = await QRCodePDF.toDataURL(isFOCTicket ? t.verifyCode : t.ticketNumber);
     pdf.addImage(qr, "PNG", leftX - 9, y, 140, 140);
 
@@ -114,7 +131,11 @@ export const downloadTicketPDFServer = async (
       pdf.setTextColor(...GREEN_LABEL);
       pdf.text("Đối tượng:", leftTextQR, yTextQR);
       pdf.setTextColor(...TEXT_DARK);
+<<<<<<< HEAD
       pdf.text(getPerSonTypeName(t.personType), leftTextQR + 37, yTextQR);
+=======
+      pdf.text(getPerSonTypeName(t.personType), leftTextQR + 39, yTextQR);
+>>>>>>> 67e3513 (Update webseite ver2)
     }
 
     // ===== RESTAURANT =====
@@ -126,6 +147,7 @@ export const downloadTicketPDFServer = async (
       pdf.setTextColor(...TEXT_DARK);
       pdf.text(t.restaurantName, leftTextQR + 33, yTextQR);
     }
+<<<<<<< HEAD
 
     // ===== SHOW TIME =====
     if (t.showTime) {
@@ -136,6 +158,8 @@ export const downloadTicketPDFServer = async (
       pdf.text(t.showTime, leftTextQR + 60, yTextQR);
     }
 
+=======
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== PRICE =====
     yTextQR += 14;
     pdf.setTextColor(...GREEN_LABEL);
@@ -156,6 +180,7 @@ export const downloadTicketPDFServer = async (
       yTextQR
     );
 
+<<<<<<< HEAD
     // ===== RES NO =====
     if (t.reservationNo) {
       pdf.setFontSize(9);
@@ -205,13 +230,45 @@ export const downloadTicketPDFServer = async (
 
     pdf.setFontSize(11);
 
+=======
+    // ===== FLOOR =====
+    if (t.floorName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Tầng/Floor:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.floorName, leftTextQR + 44, yTextQR);
+    }
+    // ===== ZONE =====
+    if (t.secName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Zone: ", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.secName, leftTextQR + 23, yTextQR);
+    }
+
+    // ===== TABLE =====
+    if (t.secName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Bàn/Table:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.tableNum + "", leftTextQR + 42, yTextQR);
+    }
+
+>>>>>>> 67e3513 (Update webseite ver2)
     y += 145;
     pdf.setTextColor(...GREEN_LABEL);
     // ===== Media Code =====
     pdf.text("Media Code:", leftX, y);
     pdf.setTextColor(...TEXT_DARK);
     pdf.setFont("Roboto", "bold");
+<<<<<<< HEAD
     pdf.text(isFOCTicket ? t.verifyCode : t.ticketNumber, leftX + 45, y);
+=======
+    pdf.text(isFOCTicket ? t.verifyCode : t.ticketNumber, leftX + 48, y);
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== PNJ CODE =====
     y += 15;
     pdf.setTextColor(...GREEN_LABEL);
@@ -223,7 +280,11 @@ export const downloadTicketPDFServer = async (
     pdf.setTextColor(...GREEN_LABEL);
     pdf.text("Mã Đơn:", leftX, y);
     pdf.setTextColor(...TEXT_DARK);
+<<<<<<< HEAD
     pdf.text(String(t.orderCode), leftX + 30, y);
+=======
+    pdf.text(String(t.orderCode), leftX + 33, y);
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== SERIAL =====
     y += 15;
     pdf.setTextColor(...GREEN_LABEL);
@@ -303,9 +364,13 @@ export const downloadTicketPDFServer = async (
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("Roboto", "normal");
     pdf.setFontSize(12);
+<<<<<<< HEAD
     pdf.text("Công Ty TNHH MTV Minh Tuấn Travel", PAGE_W / 2, PAGE_H - 30, {
       align: "center",
     });
+=======
+    pdf.text("Minh Tuấn Travel", PAGE_W / 2 - 28, PAGE_H - 22, { align: "center" });
+>>>>>>> 67e3513 (Update webseite ver2)
 
     pdf.setFont("Roboto", "normal");
     pdf.setFontSize(10);

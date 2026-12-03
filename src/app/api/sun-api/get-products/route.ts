@@ -4,11 +4,19 @@ import sunWorldApi from "@/axios/sunworldApi";
 
 export async function POST(req: Request) {
   try {
+<<<<<<< HEAD
     const { siteCodes, date } = await req.json();
 
     const { data } = await sunWorldApi.get(`/ota/product/listing`, {
+=======
+    const body: any = await req.json();
+    const language = req.headers.get("accept-language");
+    const lang = language === "en" ? language : "vi";
+    const { siteCodes, date } = body;
+    const { data }: any = await sunWorldApi.get(`/ota/product/listing`, {
+>>>>>>> 67e3513 (Update webseite ver2)
       params: {
-        lang: "vi",
+        lang,
         siteCodes,
         date,
         page: 1,

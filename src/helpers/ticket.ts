@@ -5,7 +5,12 @@ import { ProductSubmitType, TicketReponseType, TicketResultQRType } from "@/type
 import { jsPDF } from "jspdf";
 import QRCodePDF from "qrcode";
 import dayjs from "dayjs";
-import { BASIC_DATE_FORMAT, FULL_DATE_FORMAT, FULL_DATE_TIME_FORMAT } from "@/helpers/dateTime";
+import {
+  BASIC_DATE_FORMAT,
+  BASIC_TICKET_DATE_FORMAT,
+  FULL_DATE_FORMAT,
+  FULL_DATE_TIME_FORMAT,
+} from "@/helpers/dateTime";
 import {
   BNC_NOTES,
   FOC_GUIDES,
@@ -62,7 +67,11 @@ export const downloadTicketPDF = async (
   tickets: TicketResultQRType[],
   focTicket: TicketResultQRType[]
 ) => {
+<<<<<<< HEAD
   const PAGE_W = 300;
+=======
+  const PAGE_W = 270;
+>>>>>>> 67e3513 (Update webseite ver2)
   const PAGE_H = 700;
   const pdf = new jsPDF({
     unit: "px",
@@ -85,7 +94,7 @@ export const downloadTicketPDF = async (
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
-    img.src = "/logo1.png";
+    img.src = "/moonlogo.png";
   });
   const logo = LogoBySite[finalList[0].siteCode as keyof typeof LogoBySite] ?? LogoBySite.HLS;
 
@@ -149,7 +158,11 @@ export const downloadTicketPDF = async (
 
     pdf.setFontSize(11);
     pdf.setFont("Roboto", "bold");
+<<<<<<< HEAD
     const leftTextQR = 150;
+=======
+    const leftTextQR = 140;
+>>>>>>> 67e3513 (Update webseite ver2)
     let yTextQR = y + 20;
     //  ===== SITE =====
     pdf.setTextColor(...GREEN_LABEL);
@@ -175,6 +188,7 @@ export const downloadTicketPDF = async (
       pdf.setTextColor(...TEXT_DARK);
       pdf.text(t.restaurantName, leftTextQR + 33, yTextQR);
     }
+<<<<<<< HEAD
 
     // ===== SHOW TIME =====
     if (t.showTime) {
@@ -185,6 +199,8 @@ export const downloadTicketPDF = async (
       pdf.text(t.showTime, leftTextQR + 60, yTextQR);
     }
 
+=======
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== PRICE =====
     yTextQR += 14;
     pdf.setTextColor(...GREEN_LABEL);
@@ -205,6 +221,7 @@ export const downloadTicketPDF = async (
       yTextQR
     );
 
+<<<<<<< HEAD
     // ===== RES NO =====
     if (t.reservationNo) {
       pdf.setFontSize(9);
@@ -254,25 +271,65 @@ export const downloadTicketPDF = async (
 
     pdf.setFontSize(11);
 
+=======
+    // ===== FLOOR =====
+    if (t.floorName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Tầng/Floor:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.floorName, leftTextQR + 44, yTextQR);
+    }
+    // ===== ZONE =====
+    if (t.secName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Zone: ", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.secName, leftTextQR + 23, yTextQR);
+    }
+
+    // ===== TABLE =====
+    if (t.secName) {
+      yTextQR += 14;
+      pdf.setTextColor(...GREEN_LABEL);
+      pdf.text("Bàn/Table:", leftTextQR, yTextQR);
+      pdf.setTextColor(...TEXT_DARK);
+      pdf.text(t.tableNum + "", leftTextQR + 42, yTextQR);
+    }
+
+>>>>>>> 67e3513 (Update webseite ver2)
     y += 145;
     pdf.setTextColor(...GREEN_LABEL);
     // ===== Media Code =====
     pdf.text("Media Code:", leftX, y);
     pdf.setTextColor(...TEXT_DARK);
     pdf.setFont("Roboto", "bold");
+<<<<<<< HEAD
     pdf.text(isFOCTicket ? t.verifyCode : t.ticketNumber, leftX + 46, y);
+=======
+    pdf.text(isFOCTicket ? t.verifyCode : t.ticketNumber, leftX + 48, y);
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== PNJ CODE =====
     y += 15;
     pdf.setTextColor(...GREEN_LABEL);
     pdf.text("Order:", leftX, y);
     pdf.setTextColor(...TEXT_DARK);
+<<<<<<< HEAD
     pdf.text(String(t.pnr), leftX + 25, y);
+=======
+    pdf.text(String(t.pnr), leftX + 23, y);
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== ORDER CODE =====
     y += 15;
     pdf.setTextColor(...GREEN_LABEL);
     pdf.text("Mã Đơn:", leftX, y);
     pdf.setTextColor(...TEXT_DARK);
+<<<<<<< HEAD
     pdf.text(String(t.orderCode), leftX + 32, y);
+=======
+    pdf.text(String(t.orderCode), leftX + 33, y);
+>>>>>>> 67e3513 (Update webseite ver2)
     // ===== SERIAL =====
     y += 15;
     pdf.setTextColor(...GREEN_LABEL);
@@ -352,9 +409,13 @@ export const downloadTicketPDF = async (
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("Roboto", "normal");
     pdf.setFontSize(12);
+<<<<<<< HEAD
     pdf.text("Công Ty TNHH MTV Minh Tuấn Travel", PAGE_W / 2, PAGE_H - 30, {
       align: "center",
     });
+=======
+    pdf.text("Minh Tuấn Travel", PAGE_W / 2 - 28, PAGE_H - 22, { align: "center" });
+>>>>>>> 67e3513 (Update webseite ver2)
 
     pdf.setFont("Roboto", "normal");
     pdf.setFontSize(10);
@@ -392,8 +453,14 @@ export const rebuildDataTicket = (
         ticketNumber: ticketChild.ticketNumber,
         validDateFrom: ticketChild.validDateFrom,
         validDateTo: ticketChild.validDateTo,
-        status: ticketChild.status,
         verifyCode: ticketChild.verifyCode,
+        status: ticketChild.status,
+        floorName: ticketChild.floorName,
+        tableNum: ticketChild.tableNum,
+        secName: ticketChild.secName,
+        secNum: ticketChild.secNum,
+        reservationNo: ticketChild.reservationNo,
+
         orderCode: finalList.orderCode,
         orderId,
         date_use,
@@ -428,7 +495,18 @@ export const generateThirdPartyCode = (in_system: boolean): string => {
   }).join("");
 
   if (in_system) {
-    return `${year2Digit}minhtuan${code}`;
+    return `${year2Digit}moonprice${code}`;
   }
   return code;
+};
+
+export const generateThirdPartyCodeRefund = (siteCode: string): string => {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const length = 14;
+  const randomValues = crypto.getRandomValues(new Uint32Array(length));
+  const code = Array.from(randomValues, (value) => {
+    return chars[value % chars.length];
+  }).join("");
+
+  return `RF_${siteCode}_${code}`;
 };

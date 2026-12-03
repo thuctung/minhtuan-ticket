@@ -3,11 +3,10 @@ import sunWorldApi from "@/axios/sunworldApi";
 import { CreateOrderSunGroupPayload } from "@/app-controler/affi/getTicket/type";
 import { TicketResultQRType } from "@/types/ticket";
 import { rebuildDataTicket } from "@/helpers/ticket";
-import { DB_TABLE_NAME } from "@/commons/constant";
+import { DB_TABLE_NAME, STATUS_COMMON_TYPE } from "@/commons/constant";
 import { getTicketFOCAndCutomer } from "@/app-controler/checkout-client/contants";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
-import { KEY_MODIFY_DATA } from "@/app-controler/affi/stats/contants";
 import { get } from "lodash";
 import { updateOrderError } from "@/helpers/update-status-order";
 
@@ -42,13 +41,21 @@ export async function POST(req: Request) {
         );
         const siteName: any = get(ticketBuild, [0, "siteName"]);
         await Promise.allSettled([
+<<<<<<< HEAD
           supabaseAdmin.from(DB_TABLE_NAME.TICKETS).insert(ticketBuild),
+=======
+          supabaseAdmin.from(DB_TABLE_NAME.TICKETS).insert(ticketBuild).select(),
+>>>>>>> 67e3513 (Update webseite ver2)
           supabaseAdmin.from(DB_TABLE_NAME.EMAIL_QUEUE).insert({
             email: email,
             order_id: order_id,
             site_name: siteName || "",
             order_code: result.orderCode,
+<<<<<<< HEAD
             status: KEY_MODIFY_DATA.PENDING,
+=======
+            status: STATUS_COMMON_TYPE.PENDING,
+>>>>>>> 67e3513 (Update webseite ver2)
             is_send_foc: haveFOC,
           }),
         ]);
