@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import z from "zod";
 
 export const BOOKING_FORM_TYPE = {
-  ["AFFILATE"]: "AFFILATE",
+  ["AFFILIATE"]: "AFFILIATE",
   ["CUSTOMER"]: "CUSTOMER",
 };
 
@@ -47,13 +47,13 @@ export const getPriceAgentAndMultiple = (
   agentPrice: number
 ) => {
   let price =
-    agentCode === BOOKING_FORM_TYPE.AFFILATE
+    agentCode === BOOKING_FORM_TYPE.AFFILIATE
       ? ticket.unitPrice
       : ticket.publicPrice - ticket.publicPrice * (agentPrice / 100);
 
   price = ticket.multiple > 1 ? price / ticket.multiple : price;
 
-  return agentCode === BOOKING_FORM_TYPE.AFFILATE ? price + agentPrice : price;
+  return agentCode === BOOKING_FORM_TYPE.AFFILIATE ? price + agentPrice : price;
 };
 
 export const PRODUCT_TYPE = {

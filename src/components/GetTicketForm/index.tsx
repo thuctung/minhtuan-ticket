@@ -41,7 +41,7 @@ type GetTicketFormProps = {
 
 export default function GetTicketForm({
   onBuyTicket,
-  formType = BOOKING_FORM_TYPE.AFFILATE,
+  formType = BOOKING_FORM_TYPE.AFFILIATE,
 }: GetTicketFormProps) {
   const searchParams = useSearchParams();
   const productURL = searchParams.get("product");
@@ -174,7 +174,7 @@ export default function GetTicketForm({
   useEffect(() => {
     if (siteCode) {
       let level = "";
-      if (BOOKING_FORM_TYPE.AFFILATE === formType && profile?.agent_level) {
+      if (BOOKING_FORM_TYPE.AFFILIATE === formType && profile?.agent_level) {
         level = profile?.agent_level;
       } else if (BOOKING_FORM_TYPE.CUSTOMER) {
         level = CUSTOMER;
@@ -221,7 +221,7 @@ export default function GetTicketForm({
     setSiteCode,
   };
 
-  return formType === BOOKING_FORM_TYPE.AFFILATE ? (
+  return formType === BOOKING_FORM_TYPE.AFFILIATE ? (
     <AffilateBooking {...commonProps} />
   ) : (
     <CustomerForm {...commonProps} />

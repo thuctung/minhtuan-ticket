@@ -229,7 +229,7 @@ export const SITE_SUB_GROUP = {
 export const LOCAL_SUN_TOKEN = "sun_access_token";
 
 export const CUSTOMER = "CUSTOMER";
-export const AGENT = "AFFILATE";
+export const AGENT = "AFFILIATE";
 
 export const PersonType = {
   [CUSTOMER]: "Khách lẻ",

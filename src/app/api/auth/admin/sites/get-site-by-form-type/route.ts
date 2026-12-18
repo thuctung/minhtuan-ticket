@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     .select("*")
     .order("order", { ascending: true });
 
-  if (formType === BOOKING_FORM_TYPE.AFFILATE) {
+  if (formType === BOOKING_FORM_TYPE.AFFILIATE) {
     query.eq("status_affilate", true);
   }
   if (formType === BOOKING_FORM_TYPE.CUSTOMER) {

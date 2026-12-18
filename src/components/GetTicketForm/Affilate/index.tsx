@@ -52,7 +52,7 @@ export default function AffilateBooking({
       {listProductFilter.length ? (
         <div className="mt-4">
           <TicketTabs
-            formType={BOOKING_FORM_TYPE.AFFILATE}
+            formType={BOOKING_FORM_TYPE.AFFILIATE}
             active={filter}
             onChange={setFilter}
             listType={listType}

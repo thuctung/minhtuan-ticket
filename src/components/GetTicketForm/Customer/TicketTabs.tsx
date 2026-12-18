@@ -26,7 +26,7 @@ export default function TicketTabs({ active, onChange, listType, formType }: Pro
   ];
   listType.forEach((item) => {
     if (item) {
-      if (formType === BOOKING_FORM_TYPE.AFFILATE) {
+      if (formType === BOOKING_FORM_TYPE.AFFILIATE) {
         listTab.push({
           key: item,
           label: PRODUCT_TYPE[item as keyof typeof PRODUCT_TYPE] || item,

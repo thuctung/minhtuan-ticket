@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       full_name: fullName,
       phone,
       address,
-      role: "AFFILATE",
+      role: "AFFILIATE",
       status: "PENDING",
     });
     if (profileErr) {

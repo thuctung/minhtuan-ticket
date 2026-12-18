@@ -29,7 +29,7 @@ export async function proxy(req: any) {
     return NextResponse.redirect(new URL("/admin", req.url));
   }
 
-  if (role === "AFFILATE" && pathname.startsWith("/admin")) {
+  if (role === "AFFILIATE" && pathname.startsWith("/admin")) {
     return NextResponse.redirect(new URL("/affiliate", req.url));
   }
 

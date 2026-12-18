@@ -157,7 +157,7 @@ export default function OrderAffSummary({
         >
           {loading ? "Đang tạo..." : "Xuất vé"}
         </button>
-        {selectedLines.length && formType === BOOKING_FORM_TYPE.AFFILATE ? (
+        {selectedLines.length && formType === BOOKING_FORM_TYPE.AFFILIATE ? (
           <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-[#1F3A2F]">
             <input
               type="checkbox"

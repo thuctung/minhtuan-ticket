@@ -195,7 +195,7 @@ export default function GetTicketPageControler() {
           </>
         )}
       </CardContent>
-      <GetTicketForm onBuyTicket={handleBuyTicketAff} formType={BOOKING_FORM_TYPE.AFFILATE} />
+      <GetTicketForm onBuyTicket={handleBuyTicketAff} formType={BOOKING_FORM_TYPE.AFFILIATE} />
     </div>
   );
 }
