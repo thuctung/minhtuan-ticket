@@ -9,7 +9,7 @@ import ForgotPassword from "@/components/site/ForgotPassword";
 import { sv_Login } from "./api";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, Loader2Icon } from "lucide-react";
 import EyeIcon from "@/components/ui/eye-icon";
 
 export default function Login() {
@@ -19,35 +19,36 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [openForgotPass, setOpenForgotpass] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { setErrorMessage }: any = useProfileStore.getState();
 
-  const { profile, errorMessage, isLogin }: ProfileStoteType = useProfileStore(
-    (state: any) => state
-  );
+  const { errorMessage, isLogin }: ProfileStoteType = useProfileStore((state: any) => state);
 
-  const handleAfterLogin = () => {
-    if (profile.role === ROLES.ADMIN) {
-      router.push("/admin");
-    } else if (profile.status === ACC_STATUS.APPROVED) {
-      router.push("/affiliate");
-    }
-  };
-
-  useEffect(() => {
-    if (profile.role) {
-      handleAfterLogin();
-    }
-  }, [profile]);
-
-  const signIn = async () => {
-    sv_Login({
+  const signIn = async (e?: React.FormEvent<HTMLFormElement>) => {
+    e?.preventDefault();
+    if (isLogin) return;
+    setLoading(true);
+    const user: any = await sv_Login({
       email,
       password,
     });
+    if (user) {
+      if (user.role === ROLES.ADMIN) {
+        router.push("/admin/affiliates");
+      } else if (user.role === ROLES.AFFILIATE) {
+        router.push("/affiliate/get-ticket");
+      }
+    } else {
+      setLoading(false);
+    }
   };
 
   const closeDialog = (value: boolean) => {
     setOpenForgotpass(value);
   };
+  useEffect(() => {
+    setErrorMessage("");
+  }, [email, password]);
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center bg-[#fafafa] px-4 py-10 text-neutral-900 antialiased [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:20px_20px]">
@@ -67,7 +68,7 @@ export default function Login() {
         </div>
 
         {/* Form */}
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={signIn}>
           <div>
             <label htmlFor="email" className="mb-1.5 block text-[11px] font-semibold">
               Email
@@ -116,12 +117,18 @@ export default function Login() {
           </div>
           {errorMessage ? <p className="text-sm text-destructive  mt-4">{errorMessage}</p> : null}
           <button
-            disabled={isLogin}
-            onClick={signIn}
+            disabled={isLogin || loading}
             type="submit"
-            className="h-10 w-full rounded-lg bg-[#61a05e] text-xs font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#6cae69] to-[#559652] text-sm font-semibold text-white shadow-[0_4px_12px_-2px_rgba(97,160,94,0.5)] transition-all hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#61a05e]/30 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isLogin ? "Đang đăng nhập..." : "Đăng nhập"}
+            {loading ? (
+              <>
+                <Loader2Icon size={16} className="animate-spin" />
+                Đang đăng nhập...
+              </>
+            ) : (
+              "Đăng nhập"
+            )}
           </button>
         </form>
         <Link href="/">
