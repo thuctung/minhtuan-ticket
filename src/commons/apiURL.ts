@@ -51,6 +51,8 @@ export const GET_ORDER_DETAIL = "/api/auth/affiliate/stats/order-detail";
 
 export const COUNT_TICKET_SALE = "/api/auth/affiliate/stats/count-ticket";
 
+export const GET_AGENT_PRICE_DEFAULT = "/api/auth/affiliate/get-ticket/get-agent-price-default";
+
 export const UPDATE_PROFILE = "/api/auth/affiliate/profile/update";
 
 export const AFF_GET_STATUS = "/api/auth/affiliate/profile/get-status";

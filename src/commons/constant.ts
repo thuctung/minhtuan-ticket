@@ -105,6 +105,7 @@ export const DB_TABLE_NAME = {
   WALLET_TRANSACTION: "wallet_transactions",
   PROMOTION: "promotion",
   AGENT_PRICE: "agent_prices",
+  DEFAULT_AGENT_PRICE: "dafault_agent_price",
   PROMOTION_PRICE: "promotion_price",
   PROMOTION_LOCATION: "promotion_location",
   ORDERS: "orders",
