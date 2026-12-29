@@ -93,6 +93,7 @@ export default function GetTicketForm({
 
   const fetchPriceAgentLevel = async (sideCode: string, level: string) => {
     const data = await getPriceBuyAgentLevel(sideCode, level);
+
     const price = get(data, "price", 0) || 0;
     setAgentPrice(price);
   };

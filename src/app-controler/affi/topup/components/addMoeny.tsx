@@ -17,7 +17,6 @@ type AddMoenyProps = {
 };
 
 export default function AddMoeny({ curentBalance, onSubmitTopup }: AddMoenyProps) {
-  const [balance, setBalance] = useState(0);
   const [amount, setAmount] = useState<number>(10000000);
 
   const { showConfirm }: CommonType | any = useCommonStore.getState();

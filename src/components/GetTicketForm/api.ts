@@ -1,5 +1,6 @@
 import api from "@/axios";
 import {
+  GET_AGENT_PRICE_DEFAULT,
   GET_PRODUCT_IN_SYSTEM,
   GET_SITE_BY_FORM_TYPE,
   GET_SITE_BY_STATUS,
@@ -29,18 +30,16 @@ export const getSiteByFormType = async (formType: string) => {
   }
 };
 
-export const getPriceBuyAgentLevel = async (site_code: string, agent_code: string) => {
+export const getPriceBuyAgentLevel = async (site: string, agent: string) => {
   try {
-    const { data, error } = await clientSupbase
-      .from(DB_TABLE_NAME.AGENT_PRICE)
-      .select("price")
-      .eq("agent_code", agent_code)
-      .eq("site_code", site_code)
-      .maybeSingle();
-    if (error) {
-      setToastMessage(error.message);
+    const { data } = await api.post(GET_AGENT_PRICE_DEFAULT, {
+      site,
+      agent,
+    });
+    if (data) {
+      return data;
     }
-    return data;
+    return [];
   } catch {
     setToastMessage("Có lỗi xảy ra");
   }

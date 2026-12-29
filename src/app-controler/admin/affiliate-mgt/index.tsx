@@ -143,15 +143,15 @@ export default function AffiliateMgt() {
       key: "phone",
       title: "Phone",
     },
-    // {
-    //   key: "agent_level",
-    //   title: "Đại lý",
-    //   render: (row) => (
-    //     <span>
-    //       {agentList.find((item) => item.code === row.agent_level)?.name || row.agent_level}
-    //     </span>
-    //   ),
-    // },
+    {
+      key: "agent_level",
+      title: "Cấp bậc",
+      render: (row) => (
+        <span>
+          {agentList.find((item) => item.code === row.agent_level)?.name || row.agent_level}
+        </span>
+      ),
+    },
     {
       key: "status",
       title: "Trạng thái",
@@ -184,7 +184,7 @@ export default function AffiliateMgt() {
               variant="destructive"
               onClick={() => handleUpdateStatus(ACC_STATUS.SUSPENDED, row.user_id)}
             >
-              Dừng làm aff
+              Dừng hoạt động
             </Button>
           ) : null}
           {row.status === ACC_STATUS.SUSPENDED ? (
@@ -213,7 +213,7 @@ export default function AffiliateMgt() {
       title: "",
       align: "center",
       render: (row) =>
-        row.agent_level === AGENT_CODE.LEVEL_1 ? (
+        row.agent_level === AGENT_CODE.STAFF ? (
           <Button size="sm" onClick={() => openAddMoney(row)}>
             Nạp tiền
           </Button>

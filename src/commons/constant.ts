@@ -105,6 +105,7 @@ export const DB_TABLE_NAME = {
   WALLET_TRANSACTION: "wallet_transactions",
   PROMOTION: "promotion",
   AGENT_PRICE: "agent_prices",
+  DEFAULT_AGENT_PRICE: "dafault_agent_price",
   PROMOTION_PRICE: "promotion_price",
   PROMOTION_LOCATION: "promotion_location",
   ORDERS: "orders",
@@ -130,7 +131,7 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000
 
 export const BANK_INFO = {
   bankName: process.env.NEXT_PUBLIC_BANK_NAME,
-  bankNum: process.env.NEXT_PUBLIC_BANK_NUM,
+  bankNum: "034499",
   bankAccName: process.env.NEXT_PUBLIC_BANK_ACC_NAME,
 };
 export const PHONE_ADMIN = process.env.NEXT_PUBLIC_PHONE_ADMIN || "0905 202 586";
