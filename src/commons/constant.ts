@@ -133,7 +133,6 @@ export const BANK_INFO = {
   bankNum: process.env.NEXT_PUBLIC_BANK_NUM,
   bankAccName: process.env.NEXT_PUBLIC_BANK_ACC_NAME,
 };
-
 export const PHONE_ADMIN = process.env.NEXT_PUBLIC_PHONE_ADMIN || "0905 202 586";
 
 export const PHONE_FILE_PDF = "0905.202.586";
