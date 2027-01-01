@@ -129,7 +129,7 @@ export const downloadTicketPDF = async (
 
     // ===== TITLE BAR (đỏ) — hỗ trợ xuống dòng =====
     pdf.setFont("Roboto", "bold");
-    pdf.setFontSize(14);
+    pdf.setFontSize(16);
     const titleLines = pdf.splitTextToSize(t.productName, PAGE_W - 40);
     const lineHeight = 13;
     const titleBarPadding = 8;
@@ -147,7 +147,7 @@ export const downloadTicketPDF = async (
     const qr = await QRCodePDF.toDataURL(isFOCTicket ? t.verifyCode : t.ticketNumber);
     pdf.addImage(qr, "PNG", leftX - 9, y, 140, 140);
 
-    pdf.setFontSize(11);
+    pdf.setFontSize(12);
     pdf.setFont("Roboto", "bold");
     const leftTextQR = 150;
     let yTextQR = y + 20;
@@ -303,7 +303,7 @@ export const downloadTicketPDF = async (
 
     const funcRenderTexts = (texts: string[] | any) => {
       if (texts?.length) {
-        pdf.setFont("Roboto", "normal");
+        pdf.setFont("Roboto", "bold");
         pdf.setTextColor(...TEXT_GUIDE);
         pdf.setFontSize(9);
         pdf.setLineHeightFactor(1.5);
@@ -334,7 +334,7 @@ export const downloadTicketPDF = async (
     pdf.text("LƯU Ý/NOTE:", 18, y);
 
     y += 10;
-    pdf.setFont("Roboto", "normal");
+    pdf.setFont("Roboto", "bold");
 
     if (isFOCTicket) {
       funcRenderTexts(FOC_NOTES);
@@ -350,13 +350,13 @@ export const downloadTicketPDF = async (
     // pdf.roundedRect(8, PAGE_H - 34, PAGE_W - 16, 26, r, r, "F");
     pdf.rect(8, PAGE_H - 50, PAGE_W - 16, r, "F");
     pdf.setTextColor(0, 0, 0);
-    pdf.setFont("Roboto", "normal");
+    pdf.setFont("Roboto", "bold");
     pdf.setFontSize(12);
     pdf.text("Công Ty TNHH MTV Minh Tuấn Travel", PAGE_W / 2, PAGE_H - 30, {
       align: "center",
     });
 
-    pdf.setFont("Roboto", "normal");
+    pdf.setFont("Roboto", "bold");
     pdf.setFontSize(10);
     pdf.text(`Hotline: ${PHONE_FILE_PDF}`, PAGE_W / 2, PAGE_H - 15, {
       align: "center",

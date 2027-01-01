@@ -145,8 +145,7 @@ export default function OrderDetailDialog({
           >
             Đóng
           </button>
-          {currentOrder.site_code === SITE_CODES.BANAHILL &&
-          currentOrder.status === KEY_MODIFY_DATA.SUCCESS ? (
+          {currentOrder.status === KEY_MODIFY_DATA.SUCCESS ? (
             <button
               onClick={handleDownloadFile}
               className="rounded-lg border border-gray-200 px-4 py-2 bg-red-200 text-sm font-medium text-red-600 transition hover:bg-red-300"

@@ -153,10 +153,6 @@ export default function AffiliateStatsControler() {
       render: (row) => <Button onClick={() => onShowDialogDetail(row)}>Chi tiết </Button>,
       align: "center",
     },
-    {
-      key: "description",
-      title: "Mô tả",
-    },
   ];
   const fetchSiteList = async () => {
     const data = await getSiteByStatus(true);
@@ -190,12 +186,6 @@ export default function AffiliateStatsControler() {
             siteList={siteList}
           />
 
-          <Revenue
-            total={countTicket.total}
-            ticket={countTicket.quantity}
-            from={params.searchValue.from}
-            to={params.searchValue.to}
-          />
           <Separator />
           <CustomTable
             columns={columnAffStats}

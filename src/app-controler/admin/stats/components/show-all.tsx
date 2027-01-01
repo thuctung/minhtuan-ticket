@@ -42,46 +42,12 @@ export default function ShowAllData({ dataSale }: { dataSale: AllSaleType[] }) {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                <th className="px-6 py-3 text-left font-medium">Loại</th>
                 <th className="px-6 py-3 text-right font-medium">Số vé</th>
                 <th className="px-6 py-3 text-right font-medium">Tổng tiền</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-slate-100">
-                <td className="px-6 py-3">
-                  <span className="inline-flex items-center gap-2 text-slate-700">
-                    <span className="h-2 w-2 rounded-full bg-blue-500" />
-                    Đại lý (Agent)
-                  </span>
-                </td>
-                <td className="px-6 py-3 text-right text-slate-700">
-                  {coverData[AGENT]?.total_tickets || 0}
-                </td>
-                <td className="px-6 py-3 text-right font-semibold text-slate-900">
-                  {formatVND(coverData[AGENT]?.total_amount || 0)}
-                </td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="px-6 py-3">
-                  <span className="inline-flex items-center gap-2 text-slate-700">
-                    <span className="h-2 w-2 rounded-full bg-violet-500" />
-                    Khách lẻ (Customer)
-                  </span>
-                </td>
-                <td className="px-6 py-3 text-right text-slate-700">
-                  {coverData[CUSTOMER]?.total_tickets || 0}
-                </td>
-                <td className="px-6 py-3 text-right font-semibold text-slate-900">
-                  {formatVND(coverData[CUSTOMER]?.total_amount || 0)}
-                </td>
-              </tr>
-            </tbody>
-            <tfoot>
               <tr className="bg-slate-50">
-                <td className="px-6 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
-                  Tổng cộng
-                </td>
                 <td className="px-6 py-3 text-right font-semibold text-slate-900">
                   {totals?.tickets?.toLocaleString("vi-VN")}
                 </td>
@@ -89,7 +55,7 @@ export default function ShowAllData({ dataSale }: { dataSale: AllSaleType[] }) {
                   {formatVND(totals.amount)}
                 </td>
               </tr>
-            </tfoot>
+            </tbody>
           </table>
         </section>
       </div>
