@@ -50,7 +50,7 @@ export const SIDEBAR_ADMIN: MenuMgtType[] = [
     icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z",
   },
 
-  { link: "/admin/stats", lable: "Kiểm tra số dư", icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" },
+  { link: "/admin/stats", lable: "Thống kê", icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" },
   {
     link: "/admin/history",
     lable: "Lịch sử rút vé",
@@ -80,7 +80,7 @@ export const SIDEBAR_AFF: MenuMgtType[] = [
     icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z",
   },
   {
-    link: "/affiliate/transaction",
+    link: "/affiliate/stats",
     lable: "Lịch sử giao dịch",
     icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
   },
@@ -134,7 +134,6 @@ export const BANK_INFO = {
   bankNum: "034499",
   bankAccName: process.env.NEXT_PUBLIC_BANK_ACC_NAME,
 };
-
 export const PHONE_ADMIN = process.env.NEXT_PUBLIC_PHONE_ADMIN || "0905 202 586";
 
 export const PHONE_FILE_PDF = "0905.202.586";
