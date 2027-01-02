@@ -87,7 +87,7 @@ export function SearchReport({
               onChange={(value: string) => handleChangeFilter("email", value)}
             />
           </div>
-          <div>
+          {/* <div>
             <label className="block text-sm font-medium text-gray-600 mb-1 flex items-center gap-2">
               <MapPin size={14} />
               Địa điểm
@@ -104,7 +104,7 @@ export function SearchReport({
                 </option>
               ))}
             </select>
-          </div>
+          </div> */}
         </div>
         <div className=" flex flex-wrap justify-end  pr-3">
           <div className="flex justify-end gap-3 mt-6">
