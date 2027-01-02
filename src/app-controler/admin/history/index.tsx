@@ -168,6 +168,7 @@ export default function AdminHistoryPageControler() {
         onChangeForm={handleChangeForm}
         searchValue={params.searchValue}
         onSearch={fetchTicketSale}
+        handleExcel={handleExportExcel}
         listAff={listAff}
         listSite={listSite}
       />
